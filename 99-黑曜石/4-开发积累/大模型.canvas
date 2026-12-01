@@ -1,0 +1,7 @@
+{
+	"nodes":[
+		{"id":"8d780f726c09e036","type":"group","x":-780,"y":-300,"width":980,"height":560,"label":"Prompts工程"},
+		{"id":"38a2e340c5c68d23","type":"file","file":"5-技术文档/CO-STAR 提示词框架是什么.md","subpath":"#CO-STAR 六字段速览","x":-760,"y":-260,"width":580,"height":320}
+	],
+	"edges":[]
+}

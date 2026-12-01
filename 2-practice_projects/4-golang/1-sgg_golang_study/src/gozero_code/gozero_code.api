@@ -9,11 +9,87 @@ type Response {
 	Message string `json:"message"`
 }
 
+type CommonResponse {
+	Code    int         `json:"code"`
+	Message string      `json:"message"`
+	Data    interface{} `json:"data,omitempty"`
+	Success bool        `json:"success"`
+}
+
+type (
+	FocusRequest {
+		Id string `form:"id"` // Get传值
+	}
+	AddFocusRequest {
+		Title string `form:"title"`
+		Image string `form:"image"`
+		Link  string `form:"link"`
+	}
+	UpdateFocusRequest {
+		Id    string `form:"id"`
+		Title string `form:"title"`
+		Image string `form:"image"`
+		Link  string `form:"link"`
+	}
+	Focus {
+		Id    string `json:"id"`
+		Title string `json:"title"`
+		Image string `json:"image"`
+		Link  string `json:"link"`
+	}
+)
+
+type (
+	ArticleRequest {
+		Id string `path:"id"`
+	}
+	Article {
+		Id      int64  `json:"id"`
+		Title   string `json:"title"`
+		Content string `json:"content"`
+	}
+)
+
+type (
+	AddUserRequest {
+		Name string `form:"name"`
+		Age  int    `form:"age,default=18"`
+		Sex  int    `form:"sex,options=0|1"`
+	}
+	User {
+		Id   string `json:"id"`
+		Name string `json:"name"`
+		Age  int    `json:"age"`
+		Sex  int    `json:"sex"`
+	}
+)
+
 service gozero_code-api {
 	@handler Gozero_codeHandler
 	get /from/:name (Request) returns (Response)
 
 	@handler UserHandler
 	get /user returns (Response)
+
+	@handler GetFocus
+	get /api/focus returns (CommonResponse)
+
+	@handler GetFocusById
+	get /api/oneFocus/ (FocusRequest) returns (CommonResponse)
+
+	@handler AddFocus
+	post /api/addFocus (AddFocusRequest) returns (CommonResponse)
+
+	@handler UpdateFocus
+	put /api/updateFocus (UpdateFocusRequest) returns (CommonResponse)
+
+	@handler DeleteFocus
+	delete /api/deleteFocus/ (FocusRequest) returns (CommonResponse)
+
+	@handler GetArticleById
+	get /api/article/:id (ArticleRequest) returns (CommonResponse)
+
+	@handler AddUser
+	post /api/addUser (AddUserRequest) returns (CommonResponse)
 }
 

@@ -3,10 +3,64 @@
 
 package types
 
+type AddFocusRequest struct {
+	Title string `form:"title"`
+	Image string `form:"image"`
+	Link  string `form:"link"`
+}
+
+type AddUserRequest struct {
+	Name string `form:"name"`
+	Age  int    `form:"age,default=18"`
+	Sex  int    `form:"sex,options=0|1"`
+}
+
+type Article struct {
+	Id      int64  `json:"id"`
+	Title   string `json:"title"`
+	Content string `json:"content"`
+}
+
+type ArticleRequest struct {
+	Id string `path:"id"`
+}
+
+type CommonResponse struct {
+	Code    int         `json:"code"`
+	Message string      `json:"message"`
+	Data    interface{} `json:"data,omitempty"`
+	Success bool        `json:"success"`
+}
+
+type Focus struct {
+	Id    string `json:"id"`
+	Title string `json:"title"`
+	Image string `json:"image"`
+	Link  string `json:"link"`
+}
+
+type FocusRequest struct {
+	Id string `form:"id"` // Get传值
+}
+
 type Request struct {
 	Name string `path:"name"`
 }
 
 type Response struct {
 	Message string `json:"message"`
+}
+
+type UpdateFocusRequest struct {
+	Id    string `form:"id"`
+	Title string `form:"title"`
+	Image string `form:"image"`
+	Link  string `form:"link"`
+}
+
+type User struct {
+	Id   string `json:"id"`
+	Name string `json:"name"`
+	Age  int    `json:"age"`
+	Sex  int    `json:"sex"`
 }
